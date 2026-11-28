@@ -14,7 +14,7 @@ proc doc_log {file} {
         if {[regexp {^PASS} $line]} {
             set ket_qua PASS
             set sai 0
-        } elseif {[regexp {^FAIL: ([0-9]+) phep nhan sai} $line -> n]} {
+        } elseif {[regexp {^FAIL: ([0-9]+)/[0-9]+ phep nhan sai} $line -> n]} {
             set ket_qua FAIL
             set sai $n
         } elseif {[regexp {^FAIL: het thoi gian} $line]} {
@@ -50,4 +50,4 @@ foreach f $files {
     }
 }
 puts "Tong so phep nhan sai: $tong"
-puts {So lan PASS: $so_pass/[llength $files]}
+puts "So lan PASS: $so_pass/[llength $files]"
