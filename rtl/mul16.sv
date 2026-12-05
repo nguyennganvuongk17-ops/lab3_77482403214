@@ -31,7 +31,21 @@ logic [2*W-1:0] acc;    // tong tich luy
 logic [2*W-1:0] mcand;  // so bi nhan (dich trai)
 logic [W-1:0]   mplier; // so nhan (dich phai)
 logic [CW-1:0]  cnt;    // bo dem chu ky
+// Bo dieu khien
+always_ff @(posedge clk) begin
+    if (rst) state <= IDLE;
+    else     state <= state_next;
+end
 
+always_comb begin
+    state_next = state; // mac dinh: giu nguyen trang thai
+    case (state)
+        IDLE:    if (req_valid)          state_next = CALC;
+        CALC:    if (cnt == LAST[CW-1:0]) state_next = DONE;
+        DONE:    if (resp_ready)         state_next = IDLE;
+        default:                         state_next = IDLE;
+    endcase
+end
     // ===== TAM THOI: gan hang so de bien dich duoc. Xoa o lab bo nhan. =====
     assign req_ready  = 1'b0;
     assign resp_valid = 1'b0;
